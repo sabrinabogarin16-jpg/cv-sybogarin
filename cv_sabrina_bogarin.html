@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Sabrina Yamil Bogarín</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .photo-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            color: #999;
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1em;
+        }
+
+        .action-buttons {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-download {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20ba5a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .personal-info {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-item i {
+            color: #667eea;
+            font-size: 1.2em;
+            width: 25px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .experience-item, .education-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #764ba2;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover, .education-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .job-title {
+            font-size: 1.3em;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .company {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .date {
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        .skills-container, .hobbies-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag, .hobby-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover, .hobby-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .languages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .language-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+
+        .language-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .language-level {
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                position: static;
+                justify-content: center;
+                margin-top: 20px;
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .action-buttons {
+                display: none !important;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="cv-content">
+        <div class="header">
+            <div class="action-buttons">
+                <button class="btn btn-download" onclick="downloadPDF()">
+                    <i class="fas fa-download"></i> Descargar PDF
+                </button>
+                <a href="https://wa.me/5493764000000?text=Hola%20Sabrina,%20vi%20tu%20CV%20y%20me%20gustaría%20contactarte" class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+            
+            <div class="photo-container">
+                <div class="photo-placeholder">
+                    <i class="fas fa-user" style="font-size: 60px; color: #ccc;"></i>
+                </div>
+            </div>
+            
+            <h1>Sabrina Yamil Bogarín</h1>
+            <p>Profesional en Atención al Cliente y Servicios</p>
+        </div>
+
+        <div class="content">
+            <div class="personal-info">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-id-card"></i>
+                        <span><strong>DNI:</strong> 33.013.283</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-heart"></i>
+                        <span><strong>Estado Civil:</strong> Soltera</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-flag"></i>
+                        <span><strong>Nacionalidad:</strong> Argentina</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Manuel Antonio Ramírez 3828, CP 3300<br>Posadas, Misiones</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-briefcase"></i>
+                    Experiencia Laboral
+                </h2>
+                
+                <div class="experience-item">
+                    <div class="job-title">Niñera</div>
+                    <div class="date">Octubre 2024 - Actualidad</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-title">Ayudante de Cocina</div>
+                    <div class="date">Junio 2017 - Septiembre 2024</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-title">Atención al Cliente</div>
+                    <div class="company">Grido</div>
+                    <div class="date">Junio 2015 - Marzo 2016</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Educación y Formación
+                </h2>
+                
+                <div class="education-item">
+                    <div class="job-title">Curso de Esterilización e Instrumentos Quirúrgicos</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="job-title">Curso de Informática e Internet</div>
+                    <div class="company">Instituto Alfa</div>
+                    <div class="date">Junio 2025 - Octubre 2025</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="job-title">Secundaria Completa</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-language"></i>
+                    Idiomas
+                </h2>
+                <div class="languages">
+                    <div class="language-item">
+                        <div class="language-name">Español</div>
+                        <div class="language-level">Nativo</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">Inglés</div>
+                        <div class="language-level">Básico</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    Habilidades
+                </h2>
+                <div class="skills-container">
+                    <span class="skill-tag">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Manejo de Crisis
+                    </span>
+                    <span class="skill-tag">
+                        <i class="fas fa-comments"></i>
+                        Oratoria
+                    </span>
+                    <span class="skill-tag">
+                        <i class="fas fa-handshake"></i>
+                        Negociación en Turbulencia
+                    </span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-heart"></i>
+                    Intereses
+                </h2>
+                <div class="hobbies-container">
+                    <span class="hobby-tag">
+                        <i class="fas fa-futbol"></i>
+                        Fútbol 5
+                    </span>
+                    <span class="hobby-tag">
+                        <i class="fas fa-basketball-ball"></i>
+                        Básquet
+                    </span>
+                    <span class="hobby-tag">
+                        <i class="fas fa-water"></i>
+                        Remo
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            const element = document.getElementById('cv-content');
+            const buttons = document.querySelector('.action-buttons');
+            
+            // Ocultar botones antes de generar el PDF
+            buttons.style.display = 'none';
+            
+            const opt = {
+                margin: 0,
+                filename: 'CV_Sabrina_Bogarin.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Mostrar botones nuevamente después de generar el PDF
+                buttons.style.display = 'flex';
+            });
+        }
+
+        // Instrucciones para agregar foto
+        console.log('Para agregar tu foto, reemplaza el contenido del div .photo-container con: <img src="URL_DE_TU_FOTO" alt="Sabrina Bogarín">');
+    </script>
+</body>
+</html>
